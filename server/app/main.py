@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import router as document_router
 
-app = FastAPI(title="AI Document Screening API", version="1.0")
+app = FastAPI(title="Identity Shield - AI Document Screening API", version="1.0")
 
 app.add_middleware(
     CORSMiddleware,
