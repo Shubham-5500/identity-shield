@@ -1,5 +1,5 @@
 import easyocr
-from app.utils.validators import validate_id_patterns
+from app.utils.validators import validate_document_data
 
 # Initialize EasyOCR once when server boots (gpu=False works reliably on Codespaces CPU)
 reader = easyocr.Reader(['en'], gpu=False)
@@ -24,7 +24,7 @@ def extract_and_validate_text(image_path: str) -> dict:
             "reason": "Could not read any text from the image."
         }
 
-    validation_result = validate_id_patterns(full_text)
+    validation_result = validate_document_data(full_text)
 
     return {
         "passed": validation_result["format_valid"],
